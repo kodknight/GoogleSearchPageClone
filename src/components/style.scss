@@ -1,0 +1,162 @@
+:root{
+  font-size: 16px;
+  --background:#202125;
+  --foreground:#292a2c;
+  --black-bg:#171717;
+  --black-btn-bg:#1b1b1b;
+  --grey-btn-bg:#323032;
+  --l-grey-btn-bg:#444547;
+  --color:#FFF;
+  --elements-bg:77, 80, 86;
+}
+
+
+body {
+  color: var(--color);
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background);
+}
+#root{
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  font-size: small;
+  box-sizing: border-box;
+  
+}
+
+
+::-webkit-scrollbar {
+  background-color: transparent;
+
+  width: 6px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  position: absolute;
+  right: 0;
+  margin-bottom:2em;
+    background-color: transparent;
+
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+
+  background: #464749; 
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--black-bg); 
+}
+
+a{
+  color: var(--color);
+  text-decoration: none;
+}
+a:hover{
+  text-decoration: underline;
+}
+
+@mixin rounded_buttons_base{
+  border-radius: 20em;
+  padding:1em 7em;
+  display: block;
+  &:hover{
+    background-color: var(--l-grey-btn-bg);
+  }
+}
+.rounded_tr_buttons{
+  @include rounded_buttons_base;
+
+  background-color: transparent;
+  border: 1px solid white;
+}
+
+
+@mixin rounded_buttons{
+  @include rounded_buttons_base;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--black-btn-bg);
+  padding: .8em 1em;
+  small{
+    color:grey;
+  }
+  div{
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  svg {
+  width: 1.8em;
+  height: 1.8em;
+  padding:  .5em ;
+  }
+  }
+  
+}
+.rounded_buttons{
+  @include rounded_buttons;
+}
+
+.upper_rounded_buttons{
+  @include rounded_buttons;
+  border-radius: 2em 2em 0 0;
+}
+
+.middle_rounded_buttons{
+  @include rounded_buttons;
+  border-radius: 0 0;
+}
+
+.bottom_rounded_buttons{
+  @include rounded_buttons;
+  border-radius: 0 0 2em 2em;
+}
+
+.left_rounded_buttons{
+  @include rounded_buttons;
+  border-radius: 2em 0 0 2em;
+  flex: 1;
+}
+
+.right_rounded_buttons{
+  @include rounded_buttons;
+  border-radius: 0 2em 2em 0 ;
+  flex: 1;  
+}
+
+.left_bottom_rounded_buttons{
+  @include rounded_buttons;
+  border-radius: 0 0 0 2em;
+  flex: 1;
+}
+
+.right_bottom_rounded_buttons{
+  @include rounded_buttons;
+  border-radius: 0 0 2em 0 ;
+  flex: 1;  
+}
+
+.left_top_rounded_buttons{
+  @include rounded_buttons;
+  border-radius: 2em 0 0 0;
+  flex: 1;
+}
+
+.right_top_rounded_buttons{
+  @include rounded_buttons;
+  border-radius: 0 2em 0 0 ;
+  flex: 1;  
+}
